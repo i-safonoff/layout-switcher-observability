@@ -22,7 +22,7 @@ from layout_switcher.settings import Settings
 SOURCES = ("web", "mobile", "api")
 DRIFT_THRESHOLD = 0.05
 REFERENCE_PATH = Path(__file__).resolve().parents[2] / "reference" / "queries.parquet"
-PUNCTUATION = f"[{re.escape(string.punctuation)}]"
+PUNCTUATION = f"[{re.escape(string.punctuation)}\\p{{P}}]"
 
 
 def share_of(pattern: str) -> pl.Expr:
