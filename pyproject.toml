@@ -19,6 +19,7 @@ dependencies = [
     "polars>=1,<2",
     "prefect>=3,<4",
     "prometheus-client>=0.20,<1",
+    "prometheus-fastapi-instrumentator>=8.1.0",
     "psycopg[binary]>=3.2,<4",
     "pydantic>=2,<3",
     "pydantic-settings>=2,<3",
