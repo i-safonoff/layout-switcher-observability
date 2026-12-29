@@ -9,7 +9,17 @@ from data.prepare import DEMO_OUTPUT
 from layout_switcher.settings import Settings
 
 
-QUERIES = tuple(pl.read_parquet(DEMO_OUTPUT, columns=["source", "text", "expected_text"]).iter_rows())
+DEMO_QUERIES = (
+    ("web", "зкщвгсешщт ьд", "production ml"),
+    ("mobile", "сщаауу", "coffee"),
+    ("api", "цуферук", "weather"),
+    ("web", "зкщвгсешщт ьд", "зкщвгсешщт ьд"),
+    ("mobile", "weather forecast", "weather forecast"),
+    ("api", "station departures", "station departures"),
+)
+QUERIES = DEMO_QUERIES + tuple(
+    pl.read_parquet(DEMO_OUTPUT, columns=["source", "text", "expected_text"]).iter_rows()
+)
 
 
 class SearchUser(HttpUser):

@@ -1,4 +1,4 @@
-name: monitoring-homework
+name: layout-switcher-observability
 
 x-app-env: &app-env
   DATABASE_URL: postgresql://homework:homework@postgres:5432/homework
@@ -24,9 +24,13 @@ services:
 
   application:
     build: .
-    environment: *app-env
+    environment:
+      <<: *app-env
+      ONNX_MODEL_PATH: ${ONNX_MODEL_PATH:-}
+    volumes:
+      - ./models:/app/models:ro
     ports:
-      - "127.0.0.1:${HOMEWORK_API_PORT:-18000}:8000"
+      - "127.0.0.1:${API_PORT:-18000}:8000"
     depends_on:
       postgres:
         condition: service_healthy

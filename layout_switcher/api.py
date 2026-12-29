@@ -1,4 +1,4 @@
-"""Layout Switcher API; Prometheus instrumentation is student work."""
+"""Keyboard-layout correction API and Prometheus instrumentation."""
 
 from __future__ import annotations
 import asyncio
@@ -15,6 +15,7 @@ from prometheus_client import Counter
 from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel, Field
 
+from layout_switcher.correctors.demo import DemoCorrector
 from layout_switcher.correctors.onnx_runtime import OnnxQueryCorrector
 from layout_switcher.repository import CorrectionRepository
 from layout_switcher.settings import Settings
@@ -63,20 +64,27 @@ class RejectionRequest(BaseModel):
     request_id: uuid.UUID
 
 
+def load_corrector(settings: Settings) -> Corrector:
+    if settings.onnx_model_path:
+        return OnnxQueryCorrector(settings.onnx_model_path)
+    return DemoCorrector()
+
+
 def create_app(  # noqa: C901 - routes and background tasks share one app lifetime
     *,
     corrector: Corrector | None = None,
     database_url: str | None = None,
     repository: CorrectionRepository | None = None,
 ) -> FastAPI:
-    repository = repository or CorrectionRepository(database_url or Settings().database_url)
+    settings = Settings()
+    repository = repository or CorrectionRepository(database_url or settings.database_url)
     pending_corrections: dict[uuid.UUID, asyncio.Event] = {}
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):  # noqa: ANN202
         await repository.connect()
         try:
-            app.state.corrector = corrector or OnnxQueryCorrector.from_bundled()
+            app.state.corrector = corrector if corrector is not None else load_corrector(settings)
             yield
         finally:
             await repository.close()

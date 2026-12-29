@@ -1,7 +1,7 @@
 [project]
 name = "layout-switcher"
 version = "1.0.0"
-description = "Search query keyboard-layout corrector and monitoring homework starter"
+description = "Keyboard-layout correction with online metrics and daily drift monitoring"
 requires-python = ">=3.12"
 readme = "README.md"
 classifiers = [

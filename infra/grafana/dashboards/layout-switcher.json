@@ -1025,7 +1025,7 @@
     {
       "id": 17,
       "type": "timeseries",
-      "title": "Доля исправлений (60 мин)",
+      "title": "Correction rate (60 min)",
       "datasource": {
         "type": "prometheus",
         "uid": "homework-prometheus"
@@ -1057,7 +1057,7 @@
     {
       "id": 18,
       "type": "timeseries",
-      "title": "Доля отказов (60 мин)",
+      "title": "Rejection rate (60 min)",
       "datasource": {
         "type": "prometheus",
         "uid": "homework-prometheus"
@@ -1089,7 +1089,7 @@
     {
       "id": 19,
       "type": "timeseries",
-      "title": "Дрейф признаков",
+      "title": "Feature drift",
       "datasource": {
         "type": "prometheus",
         "uid": "homework-prometheus"

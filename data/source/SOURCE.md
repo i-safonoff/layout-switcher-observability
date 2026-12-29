@@ -1,12 +1,10 @@
-# Источник поисковых запросов
+# Search-query source
 
-Два Parquet-файла взяты из [Synthetic Search Queries: Russian](https://huggingface.co/datasets/EmbeddingStudio/synthetic-search-queries-ru), ревизия [`6787ef95abfd07a3777872419b15aa533cdda650`](https://huggingface.co/datasets/EmbeddingStudio/synthetic-search-queries-ru/tree/6787ef95abfd07a3777872419b15aa533cdda650). Автор набора — EmbeddingStudio. Набор распространяется под Apache License 2.0; копия лицензии лежит рядом.
+The source is EmbeddingStudio's [Synthetic Search Queries: Russian](https://huggingface.co/datasets/EmbeddingStudio/synthetic-search-queries-ru), pinned to [revision `6787ef95`](https://huggingface.co/datasets/EmbeddingStudio/synthetic-search-queries-ru/tree/6787ef95abfd07a3777872419b15aa533cdda650). The dataset is distributed under [Apache License 2.0](LICENSE-2.0.txt).
 
-| Файл | SHA-256 |
+| File | SHA-256 |
 | --- | --- |
 | `train-00000-of-00001.parquet` | `945eedb471550e0df30a8e3ec7ca4cca2cecc3802101962b451c3fe3a1d2ce1e` |
 | `test-00000-of-00001.parquet` | `21ff79de51251fe6fa9f5f10b06f8d2bd1d0cf28280e04fb99c2d7e68ce92c64` |
 
-Запросы в наборе **синтетические**, сгенерированы GPT-4 Turbo для разных предметных областей. Это не логи пользователей и не размеченный корпус ошибок раскладки. Исходные файлы нужны для воспроизводимости. Команда `uv run python -m data.prepare` пересоздаёт три производных Parquet-файла: обучающие запросы, эталон и демонстрационный трафик.
-
-При подготовке тексты нормализуются в Unicode NFKC и очищаются от пробелов по краям. Повторы удаляются без учёта регистра; тексты из train исключаются из test. Оставшиеся test-запросы делятся по фиксированному SHA-256 на две непересекающиеся части. Значения `source` и ошибки раскладки создаются детерминированно: примерно у 40% запросов первый русский токен длиной от четырёх букв набирается в английской раскладке. Для Locust отдельно хранится `expected_text`, чтобы отправлять отказ при неверном предложении модели.
+The queries were generated with GPT-4 Turbo. Run `uv run python -m data.prepare` to recreate the training, reference, and demo traffic cohorts. Preparation normalizes Unicode, removes duplicates, separates cohorts with a deterministic hash, and injects keyboard-layout swaps into some examples.
